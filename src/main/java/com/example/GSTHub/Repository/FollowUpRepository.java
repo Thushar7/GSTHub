@@ -13,6 +13,17 @@ public interface FollowUpRepository extends JpaRepository<FollowUp, Long> {
     Page<FollowUp> findByAssignedToId(Long userId, Pageable pageable);
 
     @EntityGraph(attributePaths = {"client", "obligation", "assignedTo"})
+    Page<FollowUp> findByClientId(Long clientId, Pageable pageable);
+    @EntityGraph(attributePaths = {"client", "obligation", "assignedTo"}) Page<FollowUp> findByClientIdAndStatus(Long clientId, String status, Pageable pageable);
+    @EntityGraph(attributePaths = {"client", "obligation", "assignedTo"}) Page<FollowUp> findByAssignedToIdAndStatus(Long userId, String status, Pageable pageable);
+
+    @EntityGraph(attributePaths = {"client", "obligation", "assignedTo"})
+    Page<FollowUp> findAll(Pageable pageable);
+
+    @EntityGraph(attributePaths = {"client", "obligation", "assignedTo"})
+    Page<FollowUp> findByStatusAndFollowUpAtBefore(String status, LocalDateTime before, Pageable pageable);
+
+    @EntityGraph(attributePaths = {"client", "obligation", "assignedTo"})
     Page<FollowUp> findByFollowUpAtBetween(LocalDateTime start, LocalDateTime end, Pageable pageable);
 
     @EntityGraph(attributePaths = {"client", "obligation", "assignedTo"})

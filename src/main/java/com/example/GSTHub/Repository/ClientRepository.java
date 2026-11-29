@@ -23,6 +23,8 @@ public interface ClientRepository extends JpaRepository<Client, Long> {
             where lower(c.businessName) like lower(concat('%', :term, '%'))
                or lower(c.tradeName) like lower(concat('%', :term, '%'))
                or c.phone like concat('%', :term, '%')
+               or lower(c.email) like lower(concat('%', :term, '%'))
+               or c.pan like concat('%', :term, '%')
                or exists (
                    select r.id from ClientRegistration r
                    where r.client = c and r.gstin like concat('%', :term, '%')

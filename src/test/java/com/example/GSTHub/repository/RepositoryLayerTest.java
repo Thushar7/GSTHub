@@ -1,4 +1,4 @@
-package com.example.GSTHub.Repository;
+package com.example.GSTHub.repository;
 
 import com.example.GSTHub.Model.Client;
 import com.example.GSTHub.Model.ClientRegistration;
@@ -8,6 +8,7 @@ import com.example.GSTHub.Model.Role;
 import com.example.GSTHub.Model.ServiceType;
 import com.example.GSTHub.Model.Task;
 import com.example.GSTHub.Model.User;
+import com.example.GSTHub.Repository.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -23,7 +24,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 @TestPropertySource(properties = {
         "spring.flyway.enabled=false",
         "spring.jpa.hibernate.ddl-auto=create-drop",
-        "spring.jpa.database-platform=org.hibernate.dialect.H2Dialect"
+        "spring.jpa.database-platform=org.hibernate.dialect.H2Dialect",
+        "spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.H2Dialect"
 })
 class RepositoryLayerTest {
 
