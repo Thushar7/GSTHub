@@ -81,4 +81,15 @@ public final class ApiDtos {
         String transactionType, String description, String referenceNumber, BigDecimal debit, BigDecimal credit,
         LocalDateTime createdAt, LocalDateTime updatedAt) {}
     public record ApiError(LocalDateTime timestamp, int status, String error, String message, String path) {}
+    public record PaymentRequest(@NotNull Long clientId, @NotNull LocalDate receivedDate, @NotNull @Positive BigDecimal amount,
+        @NotBlank @Size(max=30) String paymentMode, @Size(max=150) String referenceNumber, String notes, @NotNull Long recordedByUserId) {}
+    public record PaymentResponse(Long id, Long clientId, String clientName, LocalDate receivedDate, BigDecimal amount,
+        String paymentMode, String referenceNumber, String notes, Long recordedByUserId, LocalDateTime createdAt) {}
+    public record DocumentRequestDto(@NotNull Long clientId, Long registrationId, Long obligationId, @NotNull Long uploadedByUserId,
+        @NotBlank @Size(max=50) String documentType, @NotBlank @Size(max=255) String originalFilename,
+        @NotBlank @Size(max=1024) String storageKey, @Size(max=150) String mimeType, @PositiveOrZero Long fileSize,
+        @Size(max=64) String checksumSha256, @Size(max=30) String taxPeriod, @NotBlank @Size(max=30) String verificationStatus) {}
+    public record DocumentResponse(Long id, Long clientId, Long registrationId, Long obligationId, Long uploadedByUserId,
+        String documentType, String originalFilename, String storageKey, String mimeType, Long fileSize,
+        String checksumSha256, String taxPeriod, String verificationStatus, LocalDateTime createdAt) {}
 }
