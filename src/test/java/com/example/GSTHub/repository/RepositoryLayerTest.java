@@ -12,21 +12,19 @@ import com.example.GSTHub.Repository.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 import org.springframework.data.domain.Pageable;
-import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.ActiveProfiles;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 @DataJpaTest
-@TestPropertySource(properties = {
-        "spring.flyway.enabled=false",
-        "spring.jpa.hibernate.ddl-auto=create-drop",
-        "spring.jpa.database-platform=org.hibernate.dialect.H2Dialect",
-        "spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.H2Dialect"
-})
+@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
+@ActiveProfiles("test")
 class RepositoryLayerTest {
 
     @Autowired
@@ -73,13 +71,13 @@ class RepositoryLayerTest {
         Client client = createClient("GST-002");
         ClientRegistration registration = new ClientRegistration();
         registration.setClient(client);
-        registration.setGstin("29ABCDE1234F1Z5");
+        registration.setGstin("29ABCDE1234F1Z5".substring(0, 13) + UUID.randomUUID().toString().substring(0, 2).toUpperCase());
         registration.setStateCode("29");
         registration.setRegistrationType("REGULAR");
         registration.setRegistrationStatus("ACTIVE");
         clientRegistrationRepository.save(registration);
 
-        assertThat(clientRegistrationRepository.findByGstin("29ABCDE1234F1Z5"))
+        assertThat(clientRegistrationRepository.findByGstin(registration.getGstin()))
                 .isPresent();
     }
 
@@ -107,11 +105,8 @@ class RepositoryLayerTest {
     @Test
     void findOverdueComplianceObligations() {
         Client client = createClient("GST-004");
-        ServiceType serviceType = new ServiceType();
-        serviceType.setCode("GSTR3B");
-        serviceType.setName("GSTR-3B");
-        serviceType.setActive(true);
-        serviceTypeRepository.save(serviceType);
+        ServiceType serviceType = serviceTypeRepository.findByCode("GSTR3B")
+                .orElseThrow(() -> new IllegalStateException("GSTR3B service type was not seeded by Flyway"));
 
         ComplianceObligation obligation = new ComplianceObligation();
         obligation.setClient(client);
